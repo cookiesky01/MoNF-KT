@@ -1,0 +1,30 @@
+# MoNF-KT environment. Tested with Python 3.10 + CUDA 11.7 (A100).
+# Install: python -m pip install -r requirements.txt
+#
+# CPU-only or a different CUDA version: install torch first, e.g.
+#   pip install torch==2.0.1 --index-url https://download.pytorch.org/whl/cu117
+#   (use /whl/cpu for CPU-only), then pip install -r requirements.txt.
+
+# --- core ---
+torch==2.0.1
+numpy==1.26.4
+pandas==2.2.3
+polars==1.38.1
+pyarrow==25.0.1
+scikit-learn==1.5.2
+scipy==1.15.3
+tqdm==4.70.0
+
+# --- knowledge-tracing backbones: AKT / DKT / DKVMN / SAINT ---
+# pyKT declares wandb as a dependency, so it is installed as well.
+pykt-toolkit==0.0.38
+wandb==0.31.0
+
+# --- optional: CLIP image features (text + image control only) ---
+transformers==4.44.2
+pillow==12.3.0
+
+# --- optional: HDHKT baseline graph code (upstream model/ is not bundled) ---
+# torch-geometric==2.8.1
+# dhg==0.9.7
+# networkx==3.4.2
